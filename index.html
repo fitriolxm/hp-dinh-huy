@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Gia Huy 🎂</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle, #1e3c72, #2a5298);
+  color: white;
+  text-align: center;
+}
+
+.box {
+  position: relative;
+  z-index: 10;
+  margin: 80px auto;
+  background: rgba(0,0,0,0.5);
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 0 30px rgba(255,255,255,0.3);
+}
+
+h1 {
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 25px #ffcc00; }
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #ffcc00;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin: 10px;
+}
+
+#surprise {
+  display: none;
+  margin-top: 20px;
+  font-size: 18px;
+}
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="box">
+  <h1>🎉 Happy Birthday 🎉</h1>
+  <h2>Đinh Gia Huy 🎂</h2>
+  <p>🧮 Yêu Toán | 🎮 Nghiện Roblox</p>
+
+  <p><b>Câu hỏi Toán mở quà:</b></p>
+  <p>7 × 6 + 8 = ?</p>
+
+  <input type="number" id="answer" placeholder="Đáp án">
+  <br>
+  <button onclick="check()">MỞ BẤT NGỜ 🎁</button>
+
+  <div id="surprise">
+    <h2>🎆 BÙM 🎆</h2>
+    <p>🎂 Chúc Gia Huy sinh nhật thật vui!</p>
+    <p>🧠 Toán càng học càng đỉnh</p>
+    <p>🎮 Roblox chơi đâu thắng đó</p>
+    <p>🚀 Level up mỗi ngày!</p>
+  </div>
+</div>
+
+<script>
+function check() {
+  if (document.getElementById("answer").value == 50) {
+    document.getElementById("surprise").style.display = "block";
+    startFireworks();
+  } else {
+    alert("Sai rồi 😅 thử lại nhé!");
+  }
+}
+
+// FIREWORKS
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function startFireworks() {
+  setInterval(() => {
+    for (let i = 0; i < 100; i++) {
+      particles.push({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 6,
+        vy: (Math.random() - 0.5) * 6,
+        life: 100,
+        color: `hsl(${Math.random()*360},100%,50%)`
+      });
+    }
+  }, 800);
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life--;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, 3, 3);
+    if (p.life <= 0) particles.splice(i, 1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
